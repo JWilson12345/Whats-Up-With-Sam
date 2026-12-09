@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>What's Up With Sam?</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <div id="lidTop" class="lid"></div><div id="lidBot" class="lid"></div>
+
+  <!-- Loading -->
+  <div id="loading" class="overlay">
+    <div class="card">
+      <h1>Loading…</h1>
+      <div class="bar"><div id="loadbar"></div></div>
+    </div>
+  </div>
+
+  <!-- Scenario menu -->
+  <div id="menu" class="overlay hidden">
+    <div class="card menucard">
+      <div class="tag">A game about mental health</div>
+      <h1>What's Up With Sam?</h1>
+      <p class="sub">Play each scenario, then work out what's going on with Sam.</p>
+      <div id="scenlist"></div>
+      <button id="teachLink" class="linkbtn">Teacher: unlock all scenarios</button>
+      <div id="teachBox" class="hidden row center">
+        <input id="menuPw" type="password" placeholder="Teacher password" autocomplete="off">
+        <button id="menuPwBtn" class="btn small">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario brief -->
+  <div id="brief" class="overlay hidden">
+    <div class="card">
+      <div class="tag" id="briefTag">Scenario 1</div>
+      <h1 id="briefTitle">11:55 PM</h1>
+      <p class="sub">What's Up With Sam?</p>
+      <div id="briefText" class="brief"></div>
+      <div class="goalbox"><b>Your goals</b><ul id="briefGoals"></ul></div>
+      <p class="brief small">Afterwards you'll be asked <b>what's going on with Sam</b>.</p>
+      <div class="controls desktop-only">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>Shift</kbd> run · <kbd>Mouse</kbd> drag to look</div>
+        <div><kbd>E</kbd> interact · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> pick an answer</div>
+      </div>
+      <div class="controls touch-only">
+        <div>Left joystick to walk, drag to look</div>
+        <div>Tap the yellow button to interact</div>
+      </div>
+      <div class="row center">
+        <button id="briefBack" class="btn ghost">Back</button>
+        <button id="startBtn" class="btn">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="topbtns">
+      <button id="muteBtn" class="iconbtn" aria-label="Mute">♪</button>
+      <button id="fsBtn" class="iconbtn" aria-label="Fullscreen">⛶</button>
+    </div>
+
+    <div id="clockbox">
+      <div id="clocktime">23:55</div>
+      <div id="clocklabel">Essay due 00:00</div>
+      <div id="essaybar"><div id="essayfill"></div><span id="essaytext">Conclusion 0 / 100 words</span></div>
+    </div>
+
+    <div id="leftpanel">
+      <div id="stressbox">
+        <div class="lbl" id="meterlabel">Stress</div>
+        <div id="stressbar"><div id="stressfill"></div></div>
+      </div>
+      <ul id="objectives"></ul>
+    </div>
+
+    <div id="phonepop" class="hidden">
+      <div class="phead"><span id="phonetitle">Uni Group Chat</span><span id="ptime">23:55</span></div>
+      <div id="pmsgs"></div>
+    </div>
+
+    <!-- Scenario 2: Sam's phone, big, while replying -->
+    <div id="composer" class="hidden">
+      <div class="chead"><span class="cav">P</span><span><b>Priya</b><small id="cstatus">online</small></span></div>
+      <div id="cmsgs"></div>
+      <div class="cinput"><span id="ctext"></span><span class="ccaret"></span><span class="csend">➤</span></div>
+    </div>
+
+    <!-- Scenario 3: the endless feed -->
+    <div id="feed" class="hidden">
+      <div class="fhead"><span>For You</span><span class="flive">● LIVE</span></div>
+      <div id="fcard">
+        <div id="femoji"></div>
+        <div id="ftext"></div>
+        <div class="fmeta"><span id="fuser"></span><span id="flikes"></span></div>
+        <div id="fbar"><div id="fbarfill"></div></div>
+        <div class="fauto">autoplay ON</div>
+      </div>
+      <div id="fbtns">
+        <button id="fnext">NEXT <span>⬆</span><small class="desktop-only">E / Space</small></button>
+        <button id="fdown">put phone down<small class="desktop-only"> (Q)</small></button>
+      </div>
+    </div>
+
+    <!-- Scenario 4: the banking app + an opened letter -->
+    <div id="bank" class="hidden">
+      <div class="bhead">🏦 <span>Bank</span></div>
+      <div class="blabel">Current account</div>
+      <div id="bankbal" class="blur">£••.••</div>
+      <button id="bankshow">👁 Show balance<small class="desktop-only"> (E)</small></button>
+      <div id="bankup">Upcoming: ••••••</div>
+    </div>
+    <div id="letter" class="hidden">
+      <div id="lfrom"></div>
+      <div id="ltitle"></div>
+      <div id="lamount"></div>
+      <div id="ldue"></div>
+    </div>
+
+    <!-- Scenario 3: tomorrow's to-do list -->
+    <div id="todo" class="hidden"><div class="todohead">Tomorrow</div><div id="todotext"></div></div>
+
+    <div id="thought" class="hidden"></div>
+    <div id="docview" class="hidden"><div class="dvcap">Sam's screen</div></div>
+    <div id="tip" class="hidden"><span class="tiplbl">TIP</span><span id="tiptext"></span></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+
+    <div id="choices" class="hidden">
+      <div id="choicetitle"></div>
+      <div id="choicebtns"></div>
+    </div>
+
+    <div id="help" class="desktop-only">
+      <b>WASD</b> walk · <b>Shift</b> run · <b>Drag</b> look · <b>E</b> interact
+    </div>
+    <div id="joy"><div id="knob"></div></div>
+    <button id="actBtn" class="hidden">Use</button>
+  </div>
+
+  <div id="bursts"></div>
+
+  <!-- Scenario 2: box breathing mini-game -->
+  <div id="breathe" class="overlay hidden">
+    <div class="breathcard">
+      <div class="tag teal">Box breathing</div>
+      <div id="bcircle"><div id="bring"></div><span id="bword">Ready?</span></div>
+      <p id="binstr" class="brief"></p>
+      <div id="bdots"><span></span><span></span><span></span></div>
+      <button id="bhold" class="btn">Hold</button>
+    </div>
+  </div>
+
+  <!-- Scenario 2: photo at the end -->
+  <div id="photo" class="overlay hidden">
+    <div class="polaroid">
+      <canvas id="photocanvas" width="480" height="360"></canvas>
+      <p id="photocap"></p>
+    </div>
+  </div>
+
+  <!-- Fade to black -->
+  <div id="flash" class="hidden"></div>
+  <div id="blackout" class="hidden"><p id="blackmsg"></p></div>
+
+  <!-- Time's up -->
+  <div id="timesup" class="overlay clear hidden">
+    <div class="bigword">00:00<br><span>TIME'S UP!</span></div>
+  </div>
+
+  <!-- Questions (one at a time) -->
+  <div id="questions" class="overlay hidden">
+    <div class="card qcard">
+      <div class="tag">Your turn</div>
+      <h2>What's going on with Sam?</h2>
+      <div class="qdots"><span class="qdot"></span><span class="qdot"></span><span class="qdot"></span></div>
+      <div id="qcount">Question 1 of 3</div>
+      <div class="qstep"><label for="q1">What do you think Sam is experiencing?</label>
+        <textarea id="q1" rows="3" placeholder="Type your answer..."></textarea></div>
+      <div class="qstep hidden"><label for="q2">What do you think was causing it?</label>
+        <textarea id="q2" rows="3" placeholder="Type your answer..."></textarea></div>
+      <div class="qstep hidden"><label for="q3">What could Sam have done differently?</label>
+        <textarea id="q3" rows="3" placeholder="Type your answer..."></textarea></div>
+      <div class="err hidden" id="qerr">Have a go at answering first. There's no wrong answer.</div>
+      <div class="row center">
+        <button id="qBack" class="btn ghost hidden">Back</button>
+        <button id="qNext" class="btn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher lock -->
+  <div id="locked" class="overlay hidden">
+    <div class="card">
+      <div class="tag teal">Answers saved</div>
+      <h2>Wait for your teacher</h2>
+      <p class="brief">Your teacher will talk through this scenario with the class, then unlock the next part.</p>
+      <input id="pw" type="password" placeholder="Teacher password" autocomplete="off">
+      <div class="err hidden" id="pwerr">That's not the password.</div>
+      <button id="pwBtn" class="btn">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Reveal -->
+  <div id="reveal" class="overlay hidden">
+    <div class="card wide scroll">
+      <div class="tag">The answer</div>
+      <h2>Sam was experiencing <span class="hl" id="revealAnswer">STRESS</span></h2>
+      <p class="brief" id="revealBlurb"></p>
+      <div class="cols">
+        <div class="col you">
+          <h3>What you said</h3>
+          <p><b>Experiencing:</b> <span id="a1"></span></p>
+          <p><b>Causes:</b> <span id="a2"></span></p>
+          <p><b>Do differently:</b> <span id="a3"></span></p>
+        </div>
+        <div class="col"><h3>What was causing it</h3><ul id="revealCauses"></ul></div>
+        <div class="col"><h3>What helps</h3><ul id="revealHelps"></ul></div>
+      </div>
+      <button id="fixBtn" class="btn">Fix it</button>
+    </div>
+  </div>
+
+  <!-- Fix-it intro -->
+  <div id="fixintro" class="overlay hidden">
+    <div class="card">
+      <div class="tag teal">Take control</div>
+      <h2 id="fixTitle">Same night. Your move.</h2>
+      <p class="brief" id="fixText"></p>
+      <button id="fixGo" class="btn">Go</button>
+    </div>
+  </div>
+
+  <!-- Retry -->
+  <div id="retry" class="overlay hidden">
+    <div class="card">
+      <h2 id="retryTitle">So close!</h2>
+      <p class="brief" id="retryText"></p>
+      <button id="retryBtn" class="btn">Try again</button>
+    </div>
+  </div>
+
+  <!-- Complete -->
+  <div id="complete" class="overlay hidden">
+    <div class="card wide scroll">
+      <div class="tag teal" id="completeTag">Scenario complete</div>
+      <h2 id="completeTitle"></h2>
+      <p class="brief" id="completeIntro"></p>
+      <ul id="didlist"></ul>
+      <div class="support">
+        <h3>If this feels familiar</h3>
+        <p>Talking helps. You can contact your uni's wellbeing or student support team, call <b>Samaritans on 116 123</b> (free, any time), or text <b>SHOUT to 85258</b>.</p>
+      </div>
+      <div class="row">
+        <button id="menuBtn" class="btn ghost">Menu</button>
+        <button id="replayBtn" class="btn ghost">Replay</button>
+        <button id="nextBtn" class="btn">Next scenario</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plain scripts (not modules) so the game also runs when index.html is double-clicked. -->
+  <script src="assets/pack.js"></script>
+  <script src="build/game.js"></script>
+</body>
+</html>
